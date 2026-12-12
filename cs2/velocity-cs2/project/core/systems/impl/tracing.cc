@@ -133,9 +133,10 @@ Tracing::Result Tracing::TraceToEntity(const math::Vector3& start,
   Ray ray{};
   Result result{};
 
+  // Native TraceShapeToEntity callers pass 4 as the eighth argument.
   memory::Call<bool>(PATTERN(patterns::trace_ray_entity),
                      addresses::globals::game_trace_manager, &ray, &start, &end,
-                     target_entity, &filter, &result);
+                     target_entity, &filter, &result, 4);
 
   return result;
 }

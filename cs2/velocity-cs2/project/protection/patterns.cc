@@ -247,10 +247,10 @@ const ::protection::addresses::Address& get_interpolated_shoot_position =
 
 const ::protection::addresses::Address& get_spread =
     ADDRESS_IMPL(::protection::addresses::Hash(
-                     "client.dll:486391001A0000488B818803000085D278??"
+                     "client.dll:486391????????488B818803000085D278??"
                      "4883FA0273??F30F10849050070000"),
                  ::protection::addresses::AddressType::kPattern,
-                 "client.dll:486391001A0000488B818803000085D278??4883FA0273??"
+                 "client.dll:486391????????488B818803000085D278??4883FA0273??"
                  "F30F10849050070000");
 
 const ::protection::addresses::Address& get_net_channel = ADDRESS_IMPL(
@@ -430,11 +430,15 @@ const ::protection::addresses::Address& override_view =
                  ::protection::addresses::AddressType::kPattern,
                  "client.dll:A8000000488D05*????????4C89742420+78~");
 
+// CCSUsrMsg_ReportHit scalar deleting destructor, verified through RTTI slot 0.
+// Keep the vtable displacement: wildcarding it matches other protobuf types.
 const ::protection::addresses::Address& parse_report_hit =
     ADDRESS_IMPL(::protection::addresses::Hash(
-                     "client.dll:48895C24184889742420574883EC20488D05A2825901"),
+                     "client.dll:48895C24184889742420574883EC20"
+                     "488D054A0E5A018BF2488901488BD9"),
                  ::protection::addresses::AddressType::kPattern,
-                 "client.dll:48895C24184889742420574883EC20488D05A2825901");
+                 "client.dll:48895C24184889742420574883EC20"
+                 "488D054A0E5A018BF2488901488BD9");
 
 const ::protection::addresses::Address& particle_create_effect = ADDRESS_IMPL(
     ::protection::addresses::Hash("client.dll:4C8BDC534881EC90000000F20F1005"),
@@ -474,14 +478,17 @@ const ::protection::addresses::Address& planted_c4 = ADDRESS_IMPL(
     ::protection::addresses::AddressType::kPattern,
     "client.dll:488B1D*????????488BD34C8B81");
 
+// CPrediction primary vtable slot 15. Stack-frame sizes vary between builds.
 const ::protection::addresses::Address& post_network_data_received =
     ADDRESS_IMPL(
         ::protection::addresses::Hash(
             "client.dll:"
-            "48895C241048894C24085556574154415541564157488DAC2400FDFFFF4881EC"),
+            "48895C241048894C24085556574154415541564157"
+            "488DAC24????????4881EC????????4C8BF1488B0D????????488B01FF90B8000000"),
         ::protection::addresses::AddressType::kPattern,
         "client.dll:"
-        "48895C241048894C24085556574154415541564157488DAC2400FDFFFF4881EC");
+        "48895C241048894C24085556574154415541564157"
+        "488DAC24????????4881EC????????4C8BF1488B0D????????488B01FF90B8000000");
 
 const ::protection::addresses::Address& prepare_scene_material = ADDRESS_IMPL(
     ::protection::addresses::Hash(
@@ -605,9 +612,12 @@ const ::protection::addresses::Address& set_view_angles =
                  "client.dll:85D275??486381");
 
 const ::protection::addresses::Address& set_voice_data = ADDRESS_IMPL(
-    ::protection::addresses::Hash("client.dll:>E8????????4C39B5C8140000"),
+    ::protection::addresses::Hash(
+        "client.dll:48895C2410488974241848897C24205541564157"
+        "488DAC24????????B860100000"),
     ::protection::addresses::AddressType::kPattern,
-    "client.dll:>E8????????4C39B5C8140000");
+    "client.dll:48895C2410488974241848897C24205541564157"
+    "488DAC24????????B860100000");
 
 const ::protection::addresses::Address& sort_primitives =
     ADDRESS_IMPL(::protection::addresses::Hash(
@@ -650,14 +660,18 @@ const ::protection::addresses::Address& trace_bullet_data_init = ADDRESS_IMPL(
     "client.dll:48895C240848896C2410488974241857415641574883EC40F20F1002");
 
 const ::protection::addresses::Address& trace_bullet_free = ADDRESS_IMPL(
-    ::protection::addresses::Hash("client.dll:>E8????????3BDE744E"),
+    ::protection::addresses::Hash(
+        "client.dll:4055415541574883EC304C8B3D????????4533ED488BE9"),
     ::protection::addresses::AddressType::kPattern,
-    "client.dll:>E8????????3BDE744E");
+    "client.dll:4055415541574883EC304C8B3D????????4533ED488BE9");
 
 const ::protection::addresses::Address& trace_bullet_update = ADDRESS_IMPL(
-    ::protection::addresses::Hash("client.dll:>E8????????F3440F106574"),
+    ::protection::addresses::Hash(
+        "client.dll:48895C240848896C24104889742418574881EC80000000"
+        "488BE90F29742470488BCA498BF9"),
     ::protection::addresses::AddressType::kPattern,
-    "client.dll:>E8????????F3440F106574");
+    "client.dll:48895C240848896C24104889742418574881EC80000000"
+    "488BE90F29742470488BCA498BF9");
 
 const ::protection::addresses::Address& trace_filter_init =
     ADDRESS_IMPL(::protection::addresses::Hash(
@@ -687,9 +701,11 @@ const ::protection::addresses::Address& trace_ray = ADDRESS_IMPL(
 
 const ::protection::addresses::Address& trace_ray_entity =
     ADDRESS_IMPL(::protection::addresses::Hash(
-                     "client.dll:44246848897C2420>E8????????488B3D????????"),
+                     "client.dll:4C89442418488954241048894C2408"
+                     "55535657415541564157488DAC24"),
                  ::protection::addresses::AddressType::kPattern,
-                 "client.dll:44246848897C2420>E8????????488B3D????????");
+                 "client.dll:4C89442418488954241048894C2408"
+                 "55535657415541564157488DAC24");
 
 const ::protection::addresses::Address& update_fov_sensitivity =
     ADDRESS_IMPL(::protection::addresses::Hash(
@@ -759,9 +775,9 @@ const ::protection::addresses::Address& weapon_set_mesh_group_mask =
 
 const ::protection::addresses::Address& weapon_update_accuracy =
     ADDRESS_IMPL(::protection::addresses::Hash(
-                     "client.dll:405741564883EC68488BF9E8????????4C8BF04885C0"),
+                     "client.dll:405741564883EC??488BF9E8????????4C8BF04885C00F84"),
                  ::protection::addresses::AddressType::kPattern,
-                 "client.dll:405741564883EC68488BF9E8????????4C8BF04885C0");
+                 "client.dll:405741564883EC??488BF9E8????????4C8BF04885C00F84");
 
 const ::protection::addresses::Address& weapon_update_composite_material =
     ADDRESS_IMPL(
