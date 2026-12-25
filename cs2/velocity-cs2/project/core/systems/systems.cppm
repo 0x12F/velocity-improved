@@ -157,7 +157,10 @@ class Input {
       Usercmd* cmd, const InputHistoryParams& params) const;
 
   void SetViewAngles(const math::Vector3& angles) const;
-  void Desubtick(Usercmd* cmd) const;
+  void Desubtick(Usercmd* cmd);
+  [[nodiscard]] std::vector<proto::SubtickMoveStep>& JumpTaps() {
+    return this->m_jump_taps_;
+  }
   void SetWeaponSelect(Usercmd* cmd, std::uintptr_t csgo_input) const;
 
   [[nodiscard]] Usercmd* GetCommandBySequence(std::uintptr_t local_controller,
@@ -167,6 +170,7 @@ class Input {
  private:
   Usercmd* m_current_cmd_{};
   proto::BaseUsercmdPb m_backup_{};
+  std::vector<proto::SubtickMoveStep> m_jump_taps_{};
 
   bool CalculateCrc(proto::BaseUsercmdPb* base) const;
 };

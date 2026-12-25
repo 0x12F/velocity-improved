@@ -73,6 +73,12 @@ void Input::Apply(bool suppress_move_alignment) {
       }
     }
   }
+  for (const auto& tap : this->m_jump_taps_) {
+    if (const auto step =
+            this->AcquireSubtickStep(base->MutableSubtickMoves())) {
+      *step = tap;
+    }
+  }
   diag::SetExceptionPhase("input apply: buttons");
   auto buttons = const_cast<proto::InButtonStatePb*>(base->ButtonsPb());
   if (!buttons) {
@@ -301,7 +307,9 @@ void Input::SetViewAngles(const math::Vector3& angles) const {
                      addresses::globals::csgo_input, 0, &angles);
 }
 
-void Input::Desubtick(Usercmd* cmd) const {
+void Input::Desubtick(Usercmd* cmd) {
+  this->m_jump_taps_.clear();
+
   if (!cmd) {
     return;
   }
@@ -322,6 +330,13 @@ void Input::Desubtick(Usercmd* cmd) const {
   for (auto i = 0; i < moves->m_current_size; ++i) {
     const auto step = moves->MutableAt(i);
     if (!step || !step->m_has_bits.Test(0x1)) {
+      continue;
+    }
+
+    if (step->Button() == cstypes::command_buttons::kInJump &&
+        !(cmd->buttons.value & cstypes::command_buttons::kInJump) &&
+        (step->Pressed() || !this->m_jump_taps_.empty())) {
+      this->m_jump_taps_.push_back(*step);
       continue;
     }
 

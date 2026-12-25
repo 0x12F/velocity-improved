@@ -107,10 +107,6 @@ void Bhop::OnCreateMove(systems::Input::Usercmd* cmd) {
     return;
   }
 
-  if (!(cmd->buttons.value & cstypes::command_buttons::kInJump)) {
-    return;
-  }
-
   if (features::movement::g_jumpbug.ActiveThisTick()) {
     return;
   }
@@ -128,7 +124,19 @@ void Bhop::OnCreateMove(systems::Input::Usercmd* cmd) {
   }
 
   const auto& prestate = systems::g_prediction.Pre();
-  if (prestate.flags & cstypes::entity_flags::kOnGround) {
+  const bool in_air = !(prestate.flags & cstypes::entity_flags::kOnGround);
+
+  auto& jump_taps = systems::g_input.JumpTaps();
+  if (in_air && !jump_taps.empty()) {
+    jump_taps.clear();
+    this->m_tap_ticks_ = 16;
+  }
+  if (this->m_tap_ticks_ > 0) {
+    this->m_tap_ticks_ = in_air ? this->m_tap_ticks_ - 1 : 0;
+    cmd->buttons.value |= cstypes::command_buttons::kInJump;
+  }
+
+  if (!in_air || !(cmd->buttons.value & cstypes::command_buttons::kInJump)) {
     return;
   }
 
