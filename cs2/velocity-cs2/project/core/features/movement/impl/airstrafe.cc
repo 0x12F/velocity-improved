@@ -41,7 +41,7 @@ void Airstrafe::OnCreateMove(systems::Input::Usercmd* cmd) {
   const auto& prestate = systems::g_prediction.Pre();
   const bool in_air = !(prestate.flags & cstypes::entity_flags::kOnGround);
 
-  if (shift_held && in_air) {
+  if (settings::g_movement.airstrafe.value && shift_held && in_air) {
     const auto& vel = prestate.networked_velocity;
     float forward_move = 0.0f;
     float left_move = 0.0f;
@@ -109,8 +109,7 @@ void Airstrafe::OnCreateMove(systems::Input::Usercmd* cmd) {
     return;
   }
 
-  if (current_buttons &
-      static_cast<std::uintptr_t>(cstypes::command_buttons::kInSprint)) {
+  if (shift_held && !wants_stop) {
     return;
   }
 
