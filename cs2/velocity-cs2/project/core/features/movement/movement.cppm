@@ -31,6 +31,7 @@ class Bhop {
   }
 
  private:
+  int m_tap_ticks_{};
   bool m_landing_jump_this_tick_{false};
   float m_landing_fraction_{1.0f};
 };
